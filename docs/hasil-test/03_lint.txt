@@ -1,0 +1,2 @@
+$ php -l (app, config, database, routes, tests)
+files checked: 81, errors: 0

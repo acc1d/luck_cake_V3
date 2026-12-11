@@ -1,0 +1,117 @@
+$ php artisan test   (database: lucky_cake_house_test)
+PHPUnit 12.5.43 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.6
+Configuration: src/phpunit.xml
+
+Time: 00:04.993, Memory: 60.50 MB
+
+Bill Payment (Tests\Feature\BillPayment)
+ ✔ Bill cannot be created before po is received
+ ✔ Bill copies vendor and totals from po and only one per po
+ ✔ Deleting draft bill returns po to waiting bills
+ ✔ Post generates number once and cannot post twice
+ ✔ Numbers stay unique when posted in a different order than created
+ ✔ Numbering restarts each month
+ ✔ Payment flow and validation
+
+Crud Validation (Tests\Feature\CrudValidation)
+ ✔ Product partial update does not crash and keeps other fields
+ ✔ Product update with same reference is allowed but duplicate of other is rejected
+ ✔ Required fields stay required on create and on update
+ ✔ Material and vendor partial update work
+ ✔ Null for defaulted column keeps database default
+ ✔ Delete returns 204 and 404 afterwards
+ ✔ Vendor used by purchase order cannot be deleted returns 409
+ ✔ Customer crud
+ ✔ Customer validation
+
+Customer Seeder (Tests\Feature\CustomerSeeder)
+ ✔ Customer seeder alone adds five customers and touches nothing else
+ ✔ Customer seeder is idempotent and keeps manual edits
+ ✔ Full seeder creates expected initial data
+
+Example (Tests\Feature\Example)
+ ✔ The application returns a successful response
+
+Example (Tests\Unit\Example)
+ ✔ That true is true
+
+Historical Sales Seeder (Tests\Feature\HistoricalSalesSeeder)
+ ✔ Historical sales match odoo
+ ✔ Seeding twice does not duplicate or change stock again
+ ✔ Reseeding keeps stock changed by transactions
+ ✔ Next numbers continue from history s00004 flow
+ ✔ Customers match ppt tugas 9
+ ✔ Materials and boms match specification
+
+Image Upload (Tests\Feature\ImageUpload)
+ ✔ Upload replace remove and delete for every resource
+ ✔ Failed database update keeps old image and cleans new upload
+ ✔ Rejects wrong type and oversize file
+
+Manufacturing Order (Tests\Feature\ManufacturingOrder)
+ ✔ Stock only changes when done
+ ✔ Done sent twice does not process twice
+ ✔ Cannot skip or go backwards
+ ✔ Insufficient material rejects done and changes nothing
+ ✔ Bom quantity scales requirement
+ ✔ Same material on two bom lines is consumed once for total
+ ✔ Non tracked material is not consumed
+ ✔ Bom must belong to product and done mo is locked
+ ✔ Material used once is reduced by bom times quantity
+ ✔ Duplicate material lines are checked against total requirement
+ ✔ Insufficient stock rejects done and changes nothing
+ ✔ Failure after material deduction rolls back everything
+
+Month Filter (Tests\Feature\MonthFilter)
+ ✔ February covers whole month even when today is the 30th with data set "bills"
+ ✔ February covers whole month even when today is the 30th with data set "invoices"
+ ✔ February leap year includes the 29th with data set "bills"
+ ✔ February leap year includes the 29th with data set "invoices"
+ ✔ November is not read as december on the 31st with data set "bills"
+ ✔ November is not read as december on the 31st with data set "invoices"
+ ✔ Result is the same on day 29 30 and 31 with data set "bills"
+ ✔ Result is the same on day 29 30 and 31 with data set "invoices"
+ ✔ Year transition with data set "bills"
+ ✔ Year transition with data set "invoices"
+ ✔ Month 00 and 13 are rejected with data set "bills"
+ ✔ Month 00 and 13 are rejected with data set "invoices"
+ ✔ Invalid formats are rejected with data set "bills"
+ ✔ Invalid formats are rejected with data set "invoices"
+ ✔ Without month returns all documents with data set "bills"
+ ✔ Without month returns all documents with data set "invoices"
+
+Purchase Order Receive (Tests\Feature\PurchaseOrderReceive)
+ ✔ Confirm order sets nothing to bill and not received
+ ✔ Receive adds stock per line and updates statuses
+ ✔ Receive twice is rejected and stock not added again
+ ✔ Receive on unconfirmed rfq is rejected
+ ✔ Bill cannot be created before receive but can after
+ ✔ Failure during receive rolls back stock and status
+
+Purchase Order Tax And Receive Edge (Tests\Feature\PurchaseOrderTaxAndReceiveEdge)
+ ✔ Totals use subtotal times 11 12 times 12 percent
+ ✔ Half cent tax is rounded up without float error
+ ✔ Confirmed po cannot be edited or deleted
+ ✔ Receive with same material on two lines adds both
+ ✔ Receive skips stock for material that does not track inventory
+ ✔ Receive response contains latest po with lines
+
+Reference Generator (Tests\Feature\ReferenceGenerator)
+ ✔ Next bom reference uses highest number not latest record id
+
+Sales Workflow (Tests\Feature\SalesWorkflow)
+ ✔ Sales order to delivery invoice and payment flow
+ ✔ Delivery rejects insufficient stock without changing stock
+ ✔ Deleting draft invoice returns sales order to to invoice
+ ✔ Sales order cannot be edited or deleted after confirmation
+
+Timezone (Tests\Feature\Timezone)
+ ✔ Application timezone is asia jakarta
+ ✔ Timezone can be changed through env
+ ✔ Sales dates follow wib
+ ✔ Purchase dates follow wib
+
+OK (79 tests, 659 assertions)
+{"tool":"phpunit","result":"passed","tests":79,"passed":79,"assertions":659,"duration_ms":4993}

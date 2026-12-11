@@ -1,0 +1,44 @@
+# database: lucky_cake_house_audit (database audit terpisah, dibuat kosong)
+$ php artisan migrate --force
+
+ INFO Preparing database. 
+
+ Creating migration table .. 5.74ms DONE
+
+ INFO Running migrations. 
+
+ 0001_01_01_000000_create_users_table .. 18.50ms DONE
+ 0001_01_01_000001_create_cache_table .. 10.32ms DONE
+ 0001_01_01_000002_create_jobs_table .. 15.50ms DONE
+ 2026_11_02_000001_create_vendors_table .. 8.75ms DONE
+ 2026_11_02_000002_create_products_table .. 6.25ms DONE
+ 2026_11_02_000003_create_materials_table .. 9.20ms DONE
+ 2026_11_02_000004_create_boms_table .. 23.21ms DONE
+ 2026_11_02_000005_create_manufacturing_orders_table .. 17.34ms DONE
+ 2026_11_02_000006_create_purchase_orders_table .. 22.42ms DONE
+ 2026_11_02_000007_add_billing_fields_and_create_bills_table .. 24.66ms DONE
+ 2026_11_08_000001_add_receipt_fields_to_purchase_orders .. 6.56ms DONE
+ 2026_11_13_000001_create_customers_table .. 3.14ms DONE
+ 2026_12_11_000001_create_sales_orders_table .. 25.86ms DONE
+ 2026_12_11_000002_create_deliveries_table .. 18.55ms DONE
+ 2026_12_11_000003_create_invoices_table .. 20.91ms DONE
+
+$ php artisan migrate:status
+
+ Migration name .. Batch / Status 
+ 0001_01_01_000000_create_users_table .. [1] Ran 
+ 0001_01_01_000001_create_cache_table .. [1] Ran 
+ 0001_01_01_000002_create_jobs_table .. [1] Ran 
+ 2026_11_02_000001_create_vendors_table .. [1] Ran 
+ 2026_11_02_000002_create_products_table .. [1] Ran 
+ 2026_11_02_000003_create_materials_table .. [1] Ran 
+ 2026_11_02_000004_create_boms_table .. [1] Ran 
+ 2026_11_02_000005_create_manufacturing_orders_table .. [1] Ran 
+ 2026_11_02_000006_create_purchase_orders_table .. [1] Ran 
+ 2026_11_02_000007_add_billing_fields_and_create_bills_table .. [1] Ran 
+ 2026_11_08_000001_add_receipt_fields_to_purchase_orders .. [1] Ran 
+ 2026_11_13_000001_create_customers_table .. [1] Ran 
+ 2026_12_11_000001_create_sales_orders_table .. [1] Ran 
+ 2026_12_11_000002_create_deliveries_table .. [1] Ran 
+ 2026_12_11_000003_create_invoices_table .. [1] Ran 
+

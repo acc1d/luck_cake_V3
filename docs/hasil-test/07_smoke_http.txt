@@ -1,0 +1,5 @@
+# Smoke test HTTP pada php artisan serve (database audit)
+GET /  -> 200
+GET /api/invoices?month=2026-11 -> 2 invoice [200]
+GET /api/invoices?month=2026-13 -> {"message":"Format month harus YYYY-MM dengan bulan 01 sampai 12, contoh 2026-11.","errors":{"month":["Format month harus YYYY-MM dengan bulan 01 sampai 12, contoh 2026-11."]}} [422]
+GET /api/bills?month=2026-00 -> {"message":"Format month harus YYYY-MM dengan bulan 01 sampai 12, contoh 2026-11.","errors":{"month":["Format month harus YYYY-MM dengan bulan 01 sampai 12, contoh 2026-11."]}} [422]

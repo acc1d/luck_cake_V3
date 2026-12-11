@@ -1,0 +1,180 @@
+# SEBELUM perbaikan (source V3 asli, test bawaan)
+PHPUnit 12.5.43 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.6
+Configuration: orig/phpunit.xml
+
+Time: 00:04.348, Memory: 58.50 MB
+
+Bill Payment (Tests\Feature\BillPayment)
+ ✔ Bill cannot be created before po is received
+ ✔ Bill copies vendor and totals from po and only one per po
+ ✔ Deleting draft bill returns po to waiting bills
+ ✔ Post generates number once and cannot post twice
+ ✔ Numbers stay unique when posted in a different order than created
+ ✔ Numbering restarts each month
+ ✔ Payment flow and validation
+
+Crud Validation (Tests\Feature\CrudValidation)
+ ✔ Product partial update does not crash and keeps other fields
+ ✔ Product update with same reference is allowed but duplicate of other is rejected
+ ✔ Required fields stay required on create and on update
+ ✔ Material and vendor partial update work
+ ✔ Null for defaulted column keeps database default
+ ✔ Delete returns 204 and 404 afterwards
+ ✔ Vendor used by purchase order cannot be deleted returns 409
+ ✔ Customer crud
+ ✔ Customer validation
+
+Customer Seeder (Tests\Feature\CustomerSeeder)
+ ✔ Customer seeder alone adds five customers and touches nothing else
+ ✔ Customer seeder is idempotent and keeps manual edits
+ ✔ Full seeder creates expected initial data
+
+Example (Tests\Feature\Example)
+ ✘ The application returns a successful response
+   │
+   │ Expected response status code [200] but received 500.
+   │ Failed asserting that 500 is identical to 200.
+   │
+   │ The following exception occurred during the last request:
+   │
+   │ InvalidArgumentException: Please provide a valid cache path. in orig/vendor/laravel/framework/src/Illuminate/View/Compilers/Compiler.php:75
+   │ Stack trace:
+   │ #0 orig/vendor/laravel/framework/src/Illuminate/View/ViewServiceProvider.php(97): Illuminate\View\Compilers\Compiler->__construct()
+   │ #1 orig/vendor/laravel/framework/src/Illuminate/Container/Container.php(1144): Illuminate\View\ViewServiceProvider->Illuminate\View\{closure}()
+   │ #2 orig/vendor/laravel/framework/src/Illuminate/Container/Container.php(939): Illuminate\Container\Container->build()
+   │ #3 orig/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1086): Illuminate\Container\Container->resolve()
+   │ #4 orig/vendor/laravel/framework/src/Illuminate/Container/Container.php(867): Illuminate\Foundation\Application->resolve()
+   │ #5 orig/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1066): Illuminate\Container\Container->make()
+   │ #6 orig/vendor/laravel/framework/src/Illuminate/View/ViewServiceProvider.php(169): Illuminate\Foundation\Application->make()
+   │ #7 [internal function]: Illuminate\View\ViewServiceProvider->Illuminate\View\{closure}()
+   │ #8 orig/vendor/laravel/framework/src/Illuminate/View/Engines/EngineResolver.php(55): call_user_func()
+   │ #9 orig/vendor/laravel/framework/src/Illuminate/View/Factory.php(325): Illuminate\View\Engines\EngineResolver->resolve()
+   │ #10 orig/vendor/laravel/framework/src/Illuminate/View/Factory.php(287): Illuminate\View\Factory->getEngineFromPath()
+   │ #11 orig/vendor/laravel/framework/src/Illuminate/View/Factory.php(159): Illuminate\View\Factory->viewInstance()
+   │ #12 orig/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php(1101): Illuminate\View\Factory->make()
+   │ #13 orig/routes/web.php(6): view()
+   │ #14 orig/vendor/laravel/framework/src/Illuminate/Routing/CallableDispatcher.php(39): Illuminate\Routing\RouteFileRegistrar->{closure}()
+   │ #15 orig/vendor/laravel/framework/src/Illuminate/Routing/Route.php(254): Illuminate\Routing\CallableDispatcher->dispatch()
+   │ #16 orig/vendor/laravel/framework/src/Illuminate/Routing/Route.php(219): Illuminate\Routing\Route->runCallable()
+   │ #17 orig/vendor/laravel/framework/src/Illuminate/Routing/Router.php(835): Illuminate\Routing\Route->run()
+   │ #18 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\Routing\Router->Illuminate\Routing\{closure}()
+   │ #19 orig/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php(52): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #20 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings->handle()
+   │ #21 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php(104): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #22 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestForgery->handle()
+   │ #23 orig/vendor/laravel/framework/src/Illuminate/View/Middleware/ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #24 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession->handle()
+   │ #25 orig/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php(120): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #26 orig/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php(63): Illuminate\Session\Middleware\StartSession->handleStatefulRequest()
+   │ #27 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Session\Middleware\StartSession->handle()
+   │ #28 orig/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #29 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle()
+   │ #30 orig/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/EncryptCookies.php(74): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #31 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies->handle()
+   │ #32 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #33 orig/vendor/laravel/framework/src/Illuminate/Routing/Router.php(834): Illuminate\Pipeline\Pipeline->then()
+   │ #34 orig/vendor/laravel/framework/src/Illuminate/Routing/Router.php(813): Illuminate\Routing\Router->runRouteWithinStack()
+   │ #35 orig/vendor/laravel/framework/src/Illuminate/Routing/Router.php(777): Illuminate\Routing\Router->runRoute()
+   │ #36 orig/vendor/laravel/framework/src/Illuminate/Routing/Router.php(766): Illuminate\Routing\Router->dispatchToRoute()
+   │ #37 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(200): Illuminate\Routing\Router->dispatch()
+   │ #38 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\Foundation\Http\Kernel->Illuminate\Foundation\Http\{closure}()
+   │ #39 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #40 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle()
+   │ #41 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle()
+   │ #42 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(38): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #43 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle()
+   │ #44 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle()
+   │ #45 orig/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #46 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle()
+   │ #47 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #48 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle()
+   │ #49 orig/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(61): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #50 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\HandleCors->handle()
+   │ #51 orig/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #52 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies->handle()
+   │ #53 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #54 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle()
+   │ #55 orig/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php(28): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #56 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding->handle()
+   │ #57 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}()
+   │ #58 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(175): Illuminate\Pipeline\Pipeline->then()
+   │ #59 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter()
+   │ #60 orig/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(638): Illuminate\Foundation\Http\Kernel->handle()
+   │ #61 orig/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(368): Illuminate\Foundation\Testing\TestCase->call()
+   │ #62 orig/tests/Feature/ExampleTest.php(15): Illuminate\Foundation\Testing\TestCase->get()
+   │ #63 orig/vendor/phpunit/phpunit/src/Framework/TestCase.php(1343): Tests\Feature\ExampleTest->test_the_application_returns_a_successful_response()
+   │ #64 orig/vendor/phpunit/phpunit/src/Framework/TestCase.php(1380): PHPUnit\Framework\TestCase->invokeTestMethod()
+   │ #65 orig/vendor/phpunit/phpunit/src/Framework/TestCase.php(521): PHPUnit\Framework\TestCase->runTest()
+   │ #66 orig/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(98): PHPUnit\Framework\TestCase->runBare()
+   │ #67 orig/vendor/phpunit/phpunit/src/Framework/TestCase.php(361): PHPUnit\Framework\TestRunner->run()
+   │ #68 orig/vendor/phpunit/phpunit/src/Framework/TestSuite.php(379): PHPUnit\Framework\TestCase->run()
+   │ #69 orig/vendor/phpunit/phpunit/src/Framework/TestSuite.php(379): PHPUnit\Framework\TestSuite->run()
+   │ #70 orig/vendor/phpunit/phpunit/src/Framework/TestSuite.php(379): PHPUnit\Framework\TestSuite->run()
+   │ #71 orig/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+   │ #72 orig/vendor/phpunit/phpunit/src/TextUI/Application.php(228): PHPUnit\TextUI\TestRunner->run()
+   │ #73 orig/vendor/phpunit/phpunit/phpunit(104): PHPUnit\TextUI\Application->run()
+   │ #74 orig/vendor/bin/phpunit(122): include('...')
+   │ #75 {main}
+   │
+   │ ----------------------------------------------------------------------------------
+   │
+   │ Please provide a valid cache path.
+   │
+   │ orig/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:46
+   │ orig/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:183
+   │ orig/tests/Feature/ExampleTest.php:17
+   │
+
+Example (Tests\Unit\Example)
+ ✔ That true is true
+
+Image Upload (Tests\Feature\ImageUpload)
+ ✔ Upload replace remove and delete for every resource
+ ✔ Failed database update keeps old image and cleans new upload
+ ✔ Rejects wrong type and oversize file
+
+Manufacturing Order (Tests\Feature\ManufacturingOrder)
+ ✔ Stock only changes when done
+ ✔ Done sent twice does not process twice
+ ✔ Cannot skip or go backwards
+ ✔ Insufficient material rejects done and changes nothing
+ ✔ Bom quantity scales requirement
+ ✘ Same material on two bom lines is consumed once for total
+   │
+   │ Failed asserting that 3.0 matches expected 1.
+   │
+   │ orig/tests/Feature/ManufacturingOrderTest.php:119
+   │
+ ✔ Non tracked material is not consumed
+ ✔ Bom must belong to product and done mo is locked
+
+Purchase Order Receive (Tests\Feature\PurchaseOrderReceive)
+ ✔ Confirm order sets nothing to bill and not received
+ ✔ Receive adds stock per line and updates statuses
+ ✔ Receive twice is rejected and stock not added again
+ ✔ Receive on unconfirmed rfq is rejected
+ ✔ Bill cannot be created before receive but can after
+ ✔ Failure during receive rolls back stock and status
+
+Purchase Order Tax And Receive Edge (Tests\Feature\PurchaseOrderTaxAndReceiveEdge)
+ ✔ Totals use subtotal times 11 12 times 12 percent
+ ✔ Half cent tax is rounded up without float error
+ ✔ Confirmed po cannot be edited or deleted
+ ✔ Receive with same material on two lines adds both
+ ✔ Receive skips stock for material that does not track inventory
+ ✔ Receive response contains latest po with lines
+
+Reference Generator (Tests\Feature\ReferenceGenerator)
+ ✔ Next bom reference uses highest number not latest record id
+
+Sales Workflow (Tests\Feature\SalesWorkflow)
+ ✔ Sales order to delivery invoice and payment flow
+ ✔ Delivery rejects insufficient stock without changing stock
+ ✔ Deleting draft invoice returns sales order to to invoice
+ ✔ Sales order cannot be edited or deleted after confirmation
+
+FAILURES!
+Tests: 49, Assertions: 425, Failures: 2.
+{"tool":"phpunit","result":"failed","tests":49,"passed":47,"assertions":425,"duration_ms":4349,"failed":2,"failures":[{"test":"Tests\\Feature\\ExampleTest::test_the_application_returns_a_successful_response","file":"orig/tests/Feature/ExampleTest.php","line":17,"message":"Expected response status code [200] but received 500.\nFailed asserting that 500 is identical to 200.\n\nThe following exception occurred during the last request:\n\nInvalidArgumentException: Please provide a valid cache path. in orig/vendor/laravel/framework/src/Illuminate/View/Compilers/Compiler.php:75\nStack trace:\n#0 orig/vendor/laravel/framework/src/Illuminate/View/ViewServiceProvider.php(97): Illuminate\\View\\Compilers\\Compiler->__construct()\n#1 orig/vendor/laravel/framework/src/Illuminate/Container/Container.php(1144): Illuminate\\View\\ViewServiceProvider->Illuminate\\View\\{closure}()\n#2 orig/vendor/laravel/framework/src/Illuminate/Container/Container.php(939): Illuminate\\Container\\Container->build()\n#3 orig/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1086): Illuminate\\Container\\Container->resolve()\n#4 orig/vendor/laravel/framework/src/Illuminate/Container/Container.php(867): Illuminate\\Foundation\\Application->resolve()\n#5 orig/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1066): Illuminate\\Container\\Container->make()\n#6 orig/vendor/laravel/framework/src/Illuminate/View/ViewServiceProvider.php(169): Illuminate\\Foundation\\Application->make()\n#7 [internal function]: Illuminate\\View\\ViewServiceProvider->Illuminate\\View\\{closure}()\n#8 orig/vendor/laravel/framework/src/Illuminate/View/Engines/EngineResolver.php(55): call_user_func()\n#9 orig/vendor/laravel/framework/src/Illuminate/View/Factory.php(325): Illuminate\\View\\Engines\\EngineResolver->resolve()\n#10 orig/vendor/laravel/framework/src/Illuminate/View/Factory.php(287): Illuminate\\View\\Factory->getEngineFromPath()\n#11 orig/vendor/laravel/framework/src/Illuminate/View/Factory.php(159): Illuminate\\View\\Factory->viewInstance()\n#12 orig/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php(1101): Illuminate\\View\\Factory->make()\n#13 orig/routes/web.php(6): view()\n#14 orig/vendor/laravel/framework/src/Illuminate/Routing/CallableDispatcher.php(39): Illuminate\\Routing\\RouteFileRegistrar->{closure}()\n#15 orig/vendor/laravel/framework/src/Illuminate/Routing/Route.php(254): Illuminate\\Routing\\CallableDispatcher->dispatch()\n#16 orig/vendor/laravel/framework/src/Illuminate/Routing/Route.php(219): Illuminate\\Routing\\Route->runCallable()\n#17 orig/vendor/laravel/framework/src/Illuminate/Routing/Router.php(835): Illuminate\\Routing\\Route->run()\n#18 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\\Routing\\Router->Illuminate\\Routing\\{closure}()\n#19 orig/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php(52): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#20 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Routing\\Middleware\\SubstituteBindings->handle()\n#21 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestForgery.php(104): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#22 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery->handle()\n#23 orig/vendor/laravel/framework/src/Illuminate/View/Middleware/ShareErrorsFromSession.php(48): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#24 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\View\\Middleware\\ShareErrorsFromSession->handle()\n#25 orig/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php(120): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#26 orig/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php(63): Illuminate\\Session\\Middleware\\StartSession->handleStatefulRequest()\n#27 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Session\\Middleware\\StartSession->handle()\n#28 orig/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/AddQueuedCookiesToResponse.php(36): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#29 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse->handle()\n#30 orig/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/EncryptCookies.php(74): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#31 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Cookie\\Middleware\\EncryptCookies->handle()\n#32 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#33 orig/vendor/laravel/framework/src/Illuminate/Routing/Router.php(834): Illuminate\\Pipeline\\Pipeline->then()\n#34 orig/vendor/laravel/framework/src/Illuminate/Routing/Router.php(813): Illuminate\\Routing\\Router->runRouteWithinStack()\n#35 orig/vendor/laravel/framework/src/Illuminate/Routing/Router.php(777): Illuminate\\Routing\\Router->runRoute()\n#36 orig/vendor/laravel/framework/src/Illuminate/Routing/Router.php(766): Illuminate\\Routing\\Router->dispatchToRoute()\n#37 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(200): Illuminate\\Routing\\Router->dispatch()\n#38 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}()\n#39 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(38): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#40 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()\n#41 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle()\n#42 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(38): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#43 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()\n#44 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle()\n#45 orig/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#46 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Http\\Middleware\\ValidatePostSize->handle()\n#47 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#48 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle()\n#49 orig/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(61): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#50 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Http\\Middleware\\HandleCors->handle()\n#51 orig/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#52 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Http\\Middleware\\TrustProxies->handle()\n#53 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#54 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle()\n#55 orig/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php(28): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#56 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Http\\Middleware\\ValidatePathEncoding->handle()\n#57 orig/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()\n#58 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(175): Illuminate\\Pipeline\\Pipeline->then()\n#59 orig/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter()\n#60 orig/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(638): Illuminate\\Foundation\\Http\\Kernel->handle()\n#61 orig/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(368): Illuminate\\Foundation\\Testing\\TestCase->call()\n#62 orig/tests/Feature/ExampleTest.php(15): Illuminate\\Foundation\\Testing\\TestCase->get()\n#63 orig/vendor/phpunit/phpunit/src/Framework/TestCase.php(1343): Tests\\Feature\\ExampleTest->test_the_application_returns_a_successful_response()\n#64 orig/vendor/phpunit/phpunit/src/Framework/TestCase.php(1380): PHPUnit\\Framework\\TestCase->invokeTestMethod()\n#65 orig/vendor/phpunit/phpunit/src/Framework/TestCase.php(521): PHPUnit\\Framework\\TestCase->runTest()\n#66 orig/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(98): PHPUnit\\Framework\\TestCase->runBare()\n#67 orig/vendor/phpunit/phpunit/src/Framework/TestCase.php(361): PHPUnit\\Framework\\TestRunner->run()\n#68 orig/vendor/phpunit/phpunit/src/Framework/TestSuite.php(379): PHPUnit\\Framework\\TestCase->run()\n#69 orig/vendor/phpunit/phpunit/src/Framework/TestSuite.php(379): PHPUnit\\Framework\\TestSuite->run()\n#70 orig/vendor/phpunit/phpunit/src/Framework/TestSuite.php(379): PHPUnit\\Framework\\TestSuite->run()\n#71 orig/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(64): PHPUnit\\Framework\\TestSuite->run()\n#72 orig/vendor/phpunit/phpunit/src/TextUI/Application.php(228): PHPUnit\\TextUI\\TestRunner->run()\n#73 orig/vendor/phpunit/phpunit/phpunit(104): PHPUnit\\TextUI\\Application->run()\n#74 orig/vendor/bin/phpunit(122): include('...')\n#75 {main}\n\n----------------------------------------------------------------------------------\n\nPlease provide a valid cache path.","trace":["orig/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:46","orig/tests/Feature/ExampleTest.php:17"]},{"test":"Tests\\Feature\\ManufacturingOrderTest::test_same_material_on_two_bom_lines_is_consumed_once_for_total","file":"orig/tests/Feature/ManufacturingOrderTest.php","line":119,"message":"Failed asserting that 3.0 matches expected 1."}]}

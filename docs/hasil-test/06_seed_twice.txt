@@ -1,0 +1,87 @@
+$ php artisan db:seed --force   (run 1)
+
+ INFO Seeding database. 
+
+ Database\Seeders\CustomerSeeder .. RUNNING 
+ Database\Seeders\CustomerSeeder .. 10 ms DONE 
+
+ Database\Seeders\HistoricalSalesSeeder .. RUNNING 
+ S00002 / WH/OUT/00002 / INV/2026/00001 dibuat.
+ S00003 / WH/OUT/00003 / INV/2026/00002 dibuat.
+ Database\Seeders\HistoricalSalesSeeder .. 31 ms DONE 
+
++-------------------+----------+
+| sales_orders      | count(*) |
++-------------------+----------+
+| sales_orders      |        2 |
+| sales_order_lines |        4 |
+| deliveries        |        2 |
+| invoices          |        2 |
+| customers         |        5 |
+| vendors           |       11 |
+| materials         |       15 |
+| products          |        3 |
+| boms              |        3 |
+| bom_lines         |       30 |
++-------------------+----------+
+$ php artisan db:seed --force   (run 2)
+
+ INFO Seeding database. 
+
+ Database\Seeders\CustomerSeeder .. RUNNING 
+ Database\Seeders\CustomerSeeder .. 4 ms DONE 
+
+ Database\Seeders\HistoricalSalesSeeder .. RUNNING 
+ S00002 sudah ada, dilewati.
+ S00003 sudah ada, dilewati.
+ Database\Seeders\HistoricalSalesSeeder .. 2 ms DONE 
+
++-------------------+----------+
+| sales_orders      | count(*) |
++-------------------+----------+
+| sales_orders      |        2 |
+| sales_order_lines |        4 |
+| deliveries        |        2 |
+| invoices          |        2 |
+| customers         |        5 |
+| vendors           |       11 |
+| materials         |       15 |
+| products          |        3 |
+| boms              |        3 |
+| bom_lines         |       30 |
++-------------------+----------+
+# Data historis + stok produk setelah seeding
++-----------+-------------------+------------+-------------+----------------+----------------+------------+--------------+
+| reference | customer          | order_date | state       | invoice_status | untaxed_amount | tax_amount | total_amount |
++-----------+-------------------+------------+-------------+----------------+----------------+------------+--------------+
+| S00002    | Toko Roti Bahagia | 2026-11-16 | Sales Order | Fully Invoiced |      425000.00 |   46750.00 |    471750.00 |
+| S00003    | Bayu bin Jaya     | 2026-11-16 | Sales Order | Fully Invoiced |       45000.00 |    4950.00 |     49950.00 |
++-----------+-------------------+------------+-------------+----------------+----------------+------------+--------------+
++--------------+--------+-------+----------------+
+| reference    | so_ref | state | effective_date |
++--------------+--------+-------+----------------+
+| WH/OUT/00002 | S00002 | Done  | 2026-11-16     |
+| WH/OUT/00003 | S00003 | Done  | 2026-11-16     |
++--------------+--------+-------+----------------+
++----------------+--------------+--------+---------------+--------------+------------+-----------------+--------------+----------------+
+| reference      | invoice_date | state  | payment_state | total_amount | amount_due | payment_journal | payment_date | payment_memo   |
++----------------+--------------+--------+---------------+--------------+------------+-----------------+--------------+----------------+
+| INV/2026/00001 | 2026-11-16   | Posted | Paid          |    471750.00 |       0.00 | Cash            | 2026-11-16   | INV/2026/00001 |
+| INV/2026/00002 | 2026-11-16   | Posted | Paid          |     49950.00 |       0.00 | Cash            | 2026-11-16   | INV/2026/00002 |
++----------------+--------------+--------+---------------+--------------+------------+-----------------+--------------+----------------+
++-----------+------------------+-------------+
+| reference | name             | qty_on_hand |
++-----------+------------------+-------------+
+| FG-001    | Chocolate Cake   |     94.0000 |
+| FG-002    | Butter Croissant |     95.0000 |
+| FG-003    | Milk Bread       |     95.0000 |
++-----------+------------------+-------------+
++-------------------------+----------------------------------+-----------------------------+----------------------+-------------------+
+| name                    | phone                            | email                       | tags                 | payment_terms     |
++-------------------------+----------------------------------+-----------------------------+----------------------+-------------------+
+| Toko Roti Bahagia       | (0341) 555-0201 / 0812-3456-0201 | tokorotibahagia@example.com | Toko Roti            | Immediate Payment |
+| Kafe Kopi Senja         | (0341) 555-0202 / 0812-3456-0202 | kafekopisenja@example.com   | Kafe                 | Immediate Payment |
+| CV Catering Berkah Rasa | (0341) 555-0203 / 0812-3456-0203 | berkahrasa@example.com      | Catering             | 15 Days           |
+| Bayu bin Jaya           | +62 812-3456-0204                | bayu.binjaya@example.com    | Pelanggan Perorangan | Immediate Payment |
+| Samuel Ace              | +62 813-4567-0205                | samuel.ace@example.com      | Reseller             | Immediate Payment |
++-------------------------+----------------------------------+-----------------------------+----------------------+-------------------+
