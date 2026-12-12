@@ -19,7 +19,7 @@ class SalesOrderController extends Controller
         'customer:id,name,customer_type',
         'lines.product:id,reference,name,unit,track_inventory,qty_on_hand,sales_price',
         'delivery',
-        'invoice:id,reference,state,payment_state,amount_due',
+        'invoices:id,sales_order_id,reference,state,payment_state,amount_due',
     ];
 
     public function index(Request $request): JsonResponse
@@ -82,8 +82,8 @@ class SalesOrderController extends Controller
             if ($nextState !== $salesOrder->state) {
                 $current = array_search($salesOrder->state, SalesOrder::STATES, true);
                 $target = array_search($nextState, SalesOrder::STATES, true);
-                if ($target === false || $target !== $current + 1) {
-                    $this->fail('state', 'Status hanya boleh maju satu tahap: Quotation → Quotation Sent → Sales Order.');
+                if ($current === false || $target === false || $target < $current) {
+                    $this->fail('state', 'Status tidak boleh mundur.');
                 }
             }
 

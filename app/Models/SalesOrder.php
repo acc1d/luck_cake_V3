@@ -45,6 +45,19 @@ class SalesOrder extends Model
         return $this->hasOne(Delivery::class);
     }
 
+    /**
+     * Invoices associated with this sales order.
+     * Kept as hasMany for the API response contract; the current schema
+     * still enforces one invoice per sales order.
+     */
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class);
+    }
+
+    /**
+     * Backward-compatible singular relation used by historical seeder tests/code.
+     */
     public function invoice(): HasOne
     {
         return $this->hasOne(Invoice::class);

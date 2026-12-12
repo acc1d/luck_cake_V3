@@ -16,6 +16,7 @@ class InvoiceController extends Controller
     private const WITH = [
         'customer:id,name,customer_type',
         'salesOrder:id,reference,customer_id,invoice_status,total_amount',
+        'salesOrder.lines.product',
     ];
 
     public function index(Request $request): JsonResponse

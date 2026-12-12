@@ -109,8 +109,18 @@ class SalesWorkflowTest extends TestCase
 
         $invoiceResponse = $this->postJson('/api/invoices', [
             'sales_order_id' => $salesOrder->id,
-        ])->assertCreated()->assertJsonPath('state', 'Draft');
+        ])->assertCreated()
+            ->assertJsonPath('state', 'Draft')
+            ->assertJsonPath('sales_order.lines.0.product.reference', 'FG-001');
         $invoiceId = $invoiceResponse->json('id');
+
+        $this->getJson("/api/sales-orders/{$salesOrder->id}")
+            ->assertOk()
+            ->assertJsonStructure([
+                'invoices' => [[
+                    'id', 'sales_order_id', 'reference', 'state', 'payment_state', 'amount_due',
+                ]],
+            ]);
         $this->assertSame('Fully Invoiced', $salesOrder->fresh()->invoice_status);
         $this->assertEquals(499500, (float) Invoice::findOrFail($invoiceId)->amount_due);
 
@@ -127,6 +137,40 @@ class SalesWorkflowTest extends TestCase
         ])->assertOk()
             ->assertJsonPath('payment_state', 'Paid')
             ->assertJsonPath('amount_due', '0.00');
+    }
+
+    public function test_quotation_can_be_confirmed_directly_and_status_cannot_move_backwards(): void
+    {
+        $customer = $this->customer();
+        $product = $this->product();
+
+        $created = $this->postJson('/api/sales-orders', [
+            'customer_id' => $customer->id,
+            'lines' => [[
+                'product_id' => $product->id,
+                'quantity' => 2,
+            ]],
+        ])->assertCreated()
+            ->assertJsonPath('state', 'Quotation')
+            ->assertJsonPath('invoices', []);
+
+        $salesOrderId = $created->json('id');
+
+        $this->putJson("/api/sales-orders/{$salesOrderId}", [
+            'state' => 'Sales Order',
+        ])->assertOk()
+            ->assertJsonPath('state', 'Sales Order')
+            ->assertJsonPath('invoice_status', 'To Invoice');
+
+        $this->assertDatabaseHas('deliveries', [
+            'sales_order_id' => $salesOrderId,
+            'state' => 'Ready',
+        ]);
+
+        $this->putJson("/api/sales-orders/{$salesOrderId}", [
+            'state' => 'Quotation Sent',
+        ])->assertUnprocessable()
+            ->assertJsonValidationErrors('state');
     }
 
     public function test_delivery_rejects_insufficient_stock_without_changing_stock(): void
