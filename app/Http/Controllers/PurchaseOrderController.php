@@ -6,6 +6,7 @@ use App\Models\Material;
 use App\Models\PurchaseOrder;
 use App\Models\PurchaseOrderLine;
 use App\Support\ReferenceGenerator;
+use App\Support\TaxCalculator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -178,12 +179,14 @@ class PurchaseOrderController extends Controller
     {
         $materials = Material::whereIn('id', array_column($lines, 'material_id'))->get()->keyBy('id');
 
-        $untaxed = 0.0;
-        $taxable = 0.0;
+        // Accumulate monetary amounts in integer cents to avoid float drift.
+        $untaxedCents = 0;
+        $taxableCents = 0;
 
         foreach ($lines as $line) {
             $price = $line['unit_price'] ?? $materials[$line['material_id']]->cost;
-            $subtotal = round((float) $line['quantity'] * (float) $price, 2);
+            $subtotal = round((float) $line['quantity'] * (float) $price, 2, PHP_ROUND_HALF_UP);
+            $subtotalCents = TaxCalculator::toCents($subtotal);
 
             // "tax" tidak dikirim => pajak default (12%). Dikirim null/kosong => tanpa pajak.
             $tax = array_key_exists('tax', $line) ? ($line['tax'] ?: null) : PurchaseOrderLine::DEFAULT_TAX;
@@ -196,18 +199,20 @@ class PurchaseOrderController extends Controller
                 'subtotal' => $subtotal,
             ]);
 
-            $untaxed += $subtotal;
+            $untaxedCents += $subtotalCents;
             if ($tax !== null) {
-                $taxable += $subtotal;
+                $taxableCents += $subtotalCents;
             }
         }
 
-        $taxAmount = round($taxable * 11 / 12 * 0.12, 2);
+        // 11/12 x 12% is exactly 11%; integer-cent arithmetic gives
+        // deterministic half-up rounding (including half-cent tax cases).
+        $taxCents = TaxCalculator::nonLuxuryTaxCents($taxableCents);
 
         $po->update([
-            'untaxed_amount' => round($untaxed, 2),
-            'tax_amount' => $taxAmount,
-            'total_amount' => round($untaxed + $taxAmount, 2),
+            'untaxed_amount' => TaxCalculator::formatCents($untaxedCents),
+            'tax_amount' => TaxCalculator::formatCents($taxCents),
+            'total_amount' => TaxCalculator::formatCents($untaxedCents + $taxCents),
         ]);
     }
 

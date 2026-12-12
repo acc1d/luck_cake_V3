@@ -85,6 +85,24 @@ class SalesWorkflowTest extends TestCase
         return SalesOrder::findOrFail($id);
     }
 
+    public function test_half_cent_sales_tax_is_rounded_up_without_float_error(): void
+    {
+        $customer = $this->customer();
+        $product = $this->product();
+
+        $this->postJson('/api/sales-orders', [
+            'customer_id' => $customer->id,
+            'lines' => [[
+                'product_id' => $product->id,
+                'quantity' => 1,
+                'unit_price' => '1.50',
+            ]],
+        ])->assertCreated()
+            ->assertJsonPath('untaxed_amount', '1.50')
+            ->assertJsonPath('tax_amount', '0.17')
+            ->assertJsonPath('total_amount', '1.67');
+    }
+
     public function test_sales_order_to_delivery_invoice_and_payment_flow(): void
     {
         $customer = $this->customer();

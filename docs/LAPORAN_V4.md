@@ -117,3 +117,38 @@ Ditambah: `app/Support/MonthFilter.php`, `database/seeders/HistoricalSalesSeeder
 | Database development yang sudah berisi transaksi coba-coba | Perlu dicek | Jika `S00002`/`WH/OUT/00002`/`INV/2026/00001` dst. sudah terpakai transaksi lain, `db:seed` menampilkan peringatan dan tidak mengubah apa pun. Cek di phpMyAdmin sebelum seeding |
 
 Tidak ada data historis yang masih ditunggu dari pemilik project.
+
+
+## Addendum — Perbaikan pembulatan pajak half-up (12 Desember 2026)
+
+### Temuan
+
+Pengujian `PurchaseOrderTaxAndReceiveEdgeTest::test_half_cent_tax_is_rounded_up_without_float_error` menemukan kasus subtotal `1.50`:
+
+- Pajak sesuai rumus spesifikasi: `1.50 × 11/12 × 12% = 0.165`.
+- Hasil yang diharapkan setelah pembulatan half-up: `0.17`.
+- Perhitungan floating-point pada implementasi lama dapat menghasilkan `0.16499999…` dan tersimpan sebagai `0.16`.
+
+### Perbaikan
+
+Ditambahkan `app/Support/TaxCalculator.php` untuk melakukan agregasi nominal dalam integer cents. Rumus pajak `subtotal × 11/12 × 12%` dihitung sebagai bentuk rasional yang setara, yaitu `subtotal × 11%`, lalu dibulatkan half-up menggunakan integer arithmetic.
+
+Perhitungan bersama ini digunakan oleh:
+- `PurchaseOrderController::saveLines`
+- `SalesOrderController::saveLines`
+
+Nilai subtotal tiap baris tetap disimpan sebagai dua angka desimal. Total untaxed, taxable, tax, dan total dokumen dijumlahkan dalam integer cents sebelum dikonversi ke format DECIMAL(15,2). Dengan demikian, pembulatan pajak konsisten pada Purchase Order dan Sales Order. Bill dan Invoice tetap mengambil total dari dokumen sumbernya.
+
+### Regression test
+
+- Test Purchase Order yang sudah ada tetap memeriksa kasus `1.50 → tax 0.17 → total 1.67`.
+- Ditambahkan test Sales Order untuk kasus half-cent yang sama.
+- Pemeriksaan aritmetika langsung menghasilkan `tax = 0.17`, `total = 1.67`, dan untuk taxable subtotal `280000.00` menghasilkan pajak `30800.00`.
+
+### Dampak terhadap struktur project
+
+- Tidak ada migration baru.
+- Tidak ada perubahan tabel atau kolom database.
+- Tidak ada perubahan route, seeder, status transaksi, atau alur stok.
+- Tidak ada perubahan formula tarif pajak; hanya cara aritmetika dan pembulatannya yang dibuat deterministik.
+- PHPUnit penuh belum dijalankan pada lingkungan pembuatan patch karena PHP CLI di lingkungan tersebut tidak memiliki PDO database driver. Jalankan suite di XAMPP menggunakan database test terpisah sebelum merge.
